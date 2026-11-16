@@ -62,7 +62,7 @@ sorting=ynt
 {\large Universidade de São Paulo\\
 Instituto de Ciências Matemáticas e de Computação\par}
 \vspace*{\fill}
-{\LARGE\bfseries Implementação e comparação entre métodos heurísticos para a resolução do problema de corte de itens irregulares em faixa\par}
+{\LARGE\bfseries Modelagem e resolução de problemas de corte regulares e irregulares em faixa\par}
 \vspace{1.5cm}
 {\large Nina Cunha Pinheiro\par}
 \vspace*{\fill}
@@ -90,7 +90,6 @@ Na Seção~\ref{sec:outros} apresentamos exemplos de formulação de problemas d
 
 Na Seção~\ref{sec:BL} detalhamos a heurística construtiva {\it Bottom-Left} implementada para resolvermos o problema apresentado na Seção~\ref{sec:irregular}, juntamente com alguns resultados de seus testes na Seção~\ref{sec:experimentosbl}. Na Seção~\ref{sec:BRKGA} detalhamos o funcionamento e implementação da meta-heurística {\it BRKGA} para a resolução do mesmo problema e analisamos os resultados obtidos na Seção~\ref{sec:experimentosBRKGA}. Na Seção~\ref{sec:comp}, comparamos os resultados dos experimentos numéricos de ambas as heurísticas e por fim, na Seção~\ref{sec:cons_finais}, apontamos as considerações finais e possibilidades de trabalhos futuros.
 
-Ao longo da graduação no Bacharelado em Matemática Aplicada e Computação Científica, diversas disciplinas contribuíram para a realização desta pesquisa. As disciplinas de Otimização Linear e Otimização Inteira forneceram uma base para a modelagem dos problemas de corte apresentada na Seção~\ref{sec:outros}, e Tópicos de Otimização Combinatória foi importante para compreender o uso de heurísticas e meta-heurísticas. A Introdução à Programação de Computadores, por sua vez, deu a base para as implementações em linguagem C, e a Álgebra Linear e a Otimização Não Linear completaram a formação matemática que sustentou o trabalho como um todo.
 
 \section{Formulação de alguns problemas de corte} \label{sec:outros}
 
@@ -1405,10 +1404,10 @@ No segundo projeto, ampliamos esse estudo ao estender a implementação da heur�
 
 Em seguida, implementamos a meta-heurística {\it BRKGA}, utilizando dois vieses diferentes nessas mesmas instâncias. Os experimentos mostraram melhores soluções, como o esperado: considerando a melhor entre as duas execuções, a {\it BRKGA} obteve comprimento menor que o de todas as variações da {\it BL} em 28 das 29 instâncias, e o viés $0,7$ foi o que obteve o menor comprimento no maior número de instâncias. Entretanto, a {\it BRKGA} apresentou custo computacional significativamente superior ao da {\it BL}, o que pode limitar sua aplicação quando o tempo de execução é um fator importante.
 
-De modo geral, o percurso deste trabalho reflete a proposta do Bacharelado em Matemática Aplicada e Computação Científica, que une a formação matemática à computacional para resolver problemas de aplicações reais. Conhecimentos de programação permitiram a implementação e avaliação das heurísticas propostas, enquanto a base teórica em modelagem matemática e otimização foi essencial para a formulação dos problemas de corte. Assim, a pesquisa permitiu integrar, em um único problema, conhecimentos de diferentes disciplinas do curso, como os citados na Introdução.
 
 Como possibilidade de trabalhos futuros, destacamos a melhoria da implementação, inclusão da possibilidade de rotação dos itens e realização de mais experimentos com outras instâncias, buscando melhorar o desempenho da {\it BRKGA}.
 
+Por fim, este trabalho reflete a proposta do Bacharelado em Matemática Aplicada e Computação Científica, que une a formação matemática à computacional para resolver problemas de aplicações reais. As disciplinas de Otimização Linear e Otimização Inteira forneceram uma base para a modelagem dos problemas de corte apresentada na Seção~\ref{sec:outros}, e Tópicos de Otimização Combinatória foi importante para compreender o uso de heurísticas e meta-heurísticas. A Introdução à Programação de Computadores, por sua vez, deu a base para as implementações em linguagem C, e a Álgebra Linear e a Otimização Não Linear completaram a formação matemática que sustentou o trabalho como um todo. Assim, a pesquisa permitiu integrar, em um único problema, conhecimentos de diferentes disciplinas do curso.
 
 \printbibliography
 
