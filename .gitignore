@@ -16,4 +16,6 @@
 *.synctex.gz
 *.bcf
 *.run.xml
+*.nav
+*.snm
 1_relatorio.pdf

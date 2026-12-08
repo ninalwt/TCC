@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=stealth]
+  \tikzset{
+    rj/.style={fill=orange!20, draw=orange!80!black, thick},
+    ri/.style={fill=blue!15, draw=blue!70!black, thick},
+    rot/.style={align=center, font=\footnotesize, text width=3.6cm, anchor=north}
+  }
+  \begin{scope}[xshift=0cm]
+    \filldraw[rj] (1,1) rectangle (2.4,2.2); \node at (1.7,1.6) {$j$};
+    \filldraw[ri] (-0.2,1.2) rectangle (0.8,2.0); \node at (0.3,1.6) {$i$};
+    \node[rot] at (1.7,-0.5) {$e_{ij}=1$:\\ $x_i + c_i \leq x_j$};
+  \end{scope}
+  \begin{scope}[xshift=4.1cm]
+    \filldraw[rj] (1,1) rectangle (2.4,2.2); \node at (1.7,1.6) {$j$};
+    \filldraw[ri] (2.6,1.2) rectangle (3.6,2.0); \node at (3.1,1.6) {$i$};
+    \node[rot] at (1.7,-0.5) {$d_{ij}=1$:\\ $x_j + c_j \leq x_i$};
+  \end{scope}
+  \begin{scope}[xshift=8.2cm]
+    \filldraw[rj] (1,1) rectangle (2.4,2.2); \node at (1.7,1.6) {$j$};
+    \filldraw[ri] (1.2,-0.1) rectangle (2.2,0.7); \node at (1.7,0.3) {$i$};
+    \node[rot] at (1.7,-0.5) {$b_{ij}=1$:\\ $y_i + a_i \leq y_j$};
+  \end{scope}
+  \begin{scope}[xshift=12.3cm]
+    \filldraw[rj] (1,1) rectangle (2.4,2.2); \node at (1.7,1.6) {$j$};
+    \filldraw[ri] (1.2,2.4) rectangle (2.2,3.2); \node at (1.7,2.8) {$i$};
+    \node[rot] at (1.7,-0.5) {$t_{ij}=1$:\\ $y_j + a_j \leq y_i$};
+  \end{scope}
+\end{tikzpicture}

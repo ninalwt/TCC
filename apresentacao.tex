@@ -1,0 +1,496 @@
+% Anotações: \setbeameroption
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{graphicx,amsmath,amssymb,booktabs}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz}
+
+\newcommand{\corA}{Gray}
+\newcommand{\corB}{DarkOrchid}
+\newcommand{\corC}{LimeGreen}
+\newcommand{\corD}{Mahogany}
+\newcommand{\corE}{OrangeRed}
+\newcommand{\corF}{PineGreen}
+\newcommand{\corG}{Apricot}
+\newcommand{\corH}{BurntOrange}
+\newcommand{\corI}{WildStrawberry}
+\newcommand{\corJ}{NavyBlue}
+\newcommand{\corK}{Violet}
+\newcommand{\corL}{Bittersweet}
+\newcommand{\corM}{CadetBlue}
+\newcommand{\corN}{OliveGreen}
+\newcommand{\corO}{RoyalPurple}
+\newcommand{\corP}{Sepia}
+\newcommand{\corQ}{BrickRed}
+\newcommand{\corR}{Fuchsia}
+\newcommand{\corS}{MidnightBlue}
+\newcommand{\corT}{Periwinkle}
+\newcommand{\corU}{RedViolet}
+\newcommand{\corV}{SkyBlue}
+\newcommand{\corW}{Thistle}
+
+
+\usetheme{Madrid}
+\definecolor{azulusp}{RGB}{16,59,114}
+\setbeamercolor{structure}{fg=azulusp}
+\setbeamercolor{palette primary}{bg=azulusp,fg=white}
+\setbeamercolor{palette secondary}{bg=azulusp!85,fg=white}
+\setbeamercolor{palette tertiary}{bg=azulusp!70,fg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+
+
+\title[Problemas de corte]{Modelagem e resolução de problemas de corte regulares e irregulares}
+\author{Nina Cunha Pinheiro}
+\institute[ICMC-USP]{Orientadora: Profa. Dra. Marina Andretta\\
+Instituto de Ciências Matemáticas e de Computação -- USP}
+\date{Dezembro de 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+
+\begin{frame}{Índice}
+  \begin{enumerate}
+    \setlength{\itemsep}{6pt}
+    \item Problemas de corte e empacotamento.
+    \item Do caso regular ao irregular: modelagem.
+    \item Ferramentas geométricas: IFP e NFP.
+    \item Heurística construtiva \emph{Bottom-Left}.
+    \item Meta-heurística BRKGA.
+    \item Comparação e conclusões.
+  \end{enumerate}
+\end{frame}
+
+
+% ---------------------------------------------------------------- 3
+
+\begin{frame}{Problemas de corte e empacotamento}
+  \begin{itemize}
+    \setlength{\itemsep}{8pt}
+    \item Encaixar itens em um recipiente, sem sobreposição, minimizando o desperdício;
+    \item Aplicações: tecidos (indústria têxtil), chapas (automobilística), calçados, contêineres;
+    \item Quando os itens são polígonos: \textbf{caso irregular}, problema NP-difícil $\Rightarrow$ heurísticas e meta-heurísticas;
+  \end{itemize}
+  \vspace{4mm}
+  \begin{block}{Este trabalho reúne dois projetos de Iniciação Científica}
+    1º projeto: modelagem de problemas de corte (caso regular).\\
+    2º projeto: resolução do problema de itens irregulares em faixa (\emph{Bottom-Left} e BRKGA)
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+
+\begin{frame}{Caso regular: corte unidimensional}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \setlength{\itemsep}{5pt}
+        \item Barras de comprimento $L$ cortadas em pedaços de comprimento $l_i$;
+        \item Demanda: $b_i$ pedaços de cada tipo $i$;
+        \item $a_{ij}$: quantos pedaços $i$ saem da barra $j$;
+        \item $x_j$: variável binária da barra $j$ (indica se é usada ou não);
+        \item \textbf{Objetivo:} usar o menor número de barras;
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \begin{align*}
+        \text{Minimizar}\quad & \textstyle\sum_{j=1}^{n} x_j\\
+        \text{sujeita a}\quad & \textstyle\sum_{j=1}^{n} a_{ij} = b_i\\
+        & \textstyle\sum_{i=1}^{m} a_{ij}\,l_i \leq L\\
+        & \textstyle\sum_{i=1}^{m} a_{ij} \leq G\,x_j\\
+        & a_{ij}\in\mathbb{Z}_{\geq 0},\; x_j\in\{0,1\}
+      \end{align*}
+      \footnotesize $G$ grande: se $x_j=0$, a barra $j$ não recebe pedaços.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+
+\begin{frame}{Caso regular: corte bidimensional (retângulos)}
+  \begin{center}
+    \resizebox{!}{0.5\textheight}{\input{slides/fig2d_a}}
+  \end{center}
+  \begin{itemize}
+    \item Posição do retângulo $i$: $(x_i,y_i)$, seu canto inferior esquerdo;
+    \item Dentro da faixa: $x_i + c_i \leq C$ e $y_i + a_i \leq A$; \textbf{objetivo:} minimizar $C$
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+
+\begin{frame}{Não sobreposição entre retângulos}
+  \begin{center}
+    \resizebox{0.96\textwidth}{!}{\input{slides/fig2d_b}}
+  \end{center}
+  \begin{itemize}
+    \item Variáveis binárias $e_{ij}, d_{ij}, b_{ij}, t_{ij}$; restrição $e_{ij}+d_{ij}+b_{ij}+t_{ij}\geq 1$
+    \item Um número grande $M$ ``desliga'' as restrições das posições não escolhidas
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+
+\begin{frame}{Do caso regular ao irregular}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Retângulos}
+        A não sobreposição se expressa comparando coordenadas.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Polígonos irregulares}
+        Isso deixa de ser possível: precisamos de ferramentas geométricas, o \textbf{IFP} e o \textbf{NFP}.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+% ---------------------------------------------------------------- 8
+
+\begin{frame}{O problema de itens irregulares em faixa}
+  \begin{itemize}
+    \item $m$ tipos de itens (polígonos), cada um com certo número de cópias, sem rotação;
+    \item Faixa de altura $A$ fixa e comprimento ilimitado; minimizar o comprimento utilizado;
+  \end{itemize}
+  \begin{center}
+    \resizebox{0.9\textwidth}{!}{\input{slides/fig_irregular}}
+  \end{center}
+  {\footnotesize Em azul, a faixa; a linha tracejada vertical é o comprimento alcançado.}
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+\begin{frame}{Inner-Fit Polygon (IFP)}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\textwidth]{imagens_bl/IFPo.png}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \setlength{\itemsep}{5pt}
+        \item Região onde o ponto de referência $P$ de $O$ pode ficar com o item \textbf{dentro} da faixa
+        \item $H_1$, $H_2$: distâncias verticais de $P$ ao ponto mais baixo e ao mais alto de $O$; $C_1$: ao mais à esquerda
+        \item IFP: retângulo de canto $(C_1,H_1)$ e altura $h = A - H_1 - H_2$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 10
+
+\begin{frame}{No-Fit Polygon (NFP)}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering\includegraphics[height=0.52\textheight]{imagens_bl/O transl.png}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering\includegraphics[height=0.52\textheight]{imagens_bl/M completo.png}
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item $NFP_{MO}$: $M$ fixo, $O$ desliza ao redor de $M$ em contato; o caminho do ponto de referência de $O$ é a fronteira
+    \item Ponto no \textbf{interior}: sobreposição; na \textbf{fronteira}: contato; \textbf{fora}: livre
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+
+\begin{frame}{Itens não convexos}
+  \begin{columns}[c]
+    \begin{column}{0.2\textwidth}\centering\includegraphics[height=0.42\textheight]{imagens_bl/M_solo.png}\end{column}
+    \begin{column}{0.2\textwidth}\centering\includegraphics[height=0.42\textheight]{imagens_bl/M_12.png}\end{column}
+    \begin{column}{0.5\textwidth}\centering\includegraphics[height=0.42\textheight]{imagens_bl/NFPmo_partes.jpg}\end{column}
+  \end{columns}
+  \vspace{2mm}
+  \begin{itemize}
+    \item Um item não convexo é decomposto em \textbf{partes convexas}
+    \item O NFP final é formado pelos NFPs de cada parte; posição válida: fora de todos eles
+  \end{itemize}
+\end{frame}
+
+
+% ---------------------------------------------------------------- 12
+
+\begin{frame}{Heurística \emph{Bottom-Left}}
+  \begin{itemize}
+    \setlength{\itemsep}{8pt}
+    \item Dada uma lista de itens ordenados por algum critério, aloca \textbf{um item por vez}
+    \item Posição escolhida: o ponto \textbf{mais à esquerda} possível da faixa e, em caso de empate, o \textbf{mais abaixo}
+    \item Candidatos: interseções entre as bordas dos NFPs e do IFP (item em contato com ao menos duas arestas)
+    \item Descartam-se pontos dentro de algum NFP ou fora do IFP
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 13
+
+\begin{frame}{Exemplo: alocando o item $O$ (1/2)}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering\includegraphics[width=\textwidth]{imagens_bl/Posicao.png}\\
+      {\footnotesize $M$ e $N$ já alocados; $O$ aguardando}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering\includegraphics[width=\textwidth]{imagens_bl/Polig e NFP.png}\\
+      {\footnotesize NFPs de $M$ e $N$ em relação a $O$, e o IFP}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
+
+\begin{frame}{Exemplo: alocando o item $O$ (2/2)}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering\includegraphics[width=\textwidth]{imagens_bl/NFP e pontos.png}\\
+      {\footnotesize Interseções: vermelho = proibido, verde = viável}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering\includegraphics[width=\textwidth]{imagens_bl/pontosfin.png}\\
+      {\footnotesize Todos os viáveis têm a mesma abscissa; $O$ vai para o mais baixo ($P_5$)}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 15
+
+\begin{frame}{Ordenação dos itens: 12 variantes da BL}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \textbf{Critério $M$} (de 1 a 6):
+      \begin{enumerate}
+        \item área do item
+        \item área do menor retângulo que o contém
+        \item comprimento
+        \item altura
+        \item área / área do retângulo que o contém
+        \item comprimento / altura
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \textbf{Sentido $S$:}
+      \begin{enumerate}
+        \item decrescente
+        \item crescente
+      \end{enumerate}
+      \vspace{4mm}
+      $6\times 2 = 12$ variantes $BL_{MS}$
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 16
+
+\begin{frame}{Resultados da BL}
+  \begin{itemize}
+    \setlength{\itemsep}{8pt}
+    \item 29 instâncias clássicas da literatura (ESICUP); código em C
+    \item $BL_{31}$ (comprimento, decrescente) obteve o menor comprimento em \textbf{12 de 29} instâncias, seguida de $BL_{21}$, $BL_{52}$ e $BL_{11}$
+    \item \textbf{A ordenação importa:} em toda instância, variar o critério mudou o resultado; razão menor/maior entre $0{,}710$ (\emph{dighe1}) e $0{,}895$ (\emph{poly5A})
+    \item Muito rápida: no máximo cerca de $18$ s por execução
+  \end{itemize}
+\end{frame}
+
+
+% ---------------------------------------------------------------- 17
+\begin{frame}{BRKGA: procurando uma boa ordenação}
+  \begin{itemize}
+    \setlength{\itemsep}{6pt}
+    \item Algoritmo genético de chaves aleatórias enviesadas
+    \item \textbf{Chave:} número em $[0,1]$ associado a cada item; \textbf{cromossomo:} vetor de chaves
+    \item Ordenar as chaves dá a ordem dos itens $\Rightarrow$ BL $\Rightarrow$ \textbf{fitness} $f$ = comprimento da faixa
+    \item Todo vetor de chaves gera uma ordenação válida (sempre uma solução viável)
+    \item \textbf{População} de $I$ indivíduos; \textbf{elite} de $E$ melhores; novas gerações por \textbf{cruzamento enviesado} e \textbf{mutação}
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 18
+
+\begin{frame}{Exemplo: do vetor de chaves ao leiaute}
+  \begin{columns}[c]
+    \begin{column}{0.3\textwidth}\centering\includegraphics[width=\textwidth]{imagens_brkga/ind1.png}\\{\footnotesize chaves}\end{column}
+    \begin{column}{0.03\textwidth}$\rightarrow$\end{column}
+    \begin{column}{0.3\textwidth}\centering\includegraphics[width=\textwidth]{imagens_brkga/ind1_ord.png}\\{\footnotesize itens ordenados pelas chaves}\end{column}
+    \begin{column}{0.03\textwidth}$\rightarrow$\end{column}
+    \begin{column}{0.26\textwidth}\centering\includegraphics[width=\textwidth]{imagens_brkga/ind1_aloc.png}\\{\footnotesize BL: comprimento $= f$}\end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 19
+
+\begin{frame}{Cruzamento enviesado}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}\centering\includegraphics[width=0.95\textwidth]{imagens_brkga/cruzamento.png}\end{column}
+    \begin{column}{0.44\textwidth}\centering\includegraphics[width=0.95\textwidth]{imagens_brkga/desc.png}\\{\footnotesize ordenação do descendente}\end{column}
+  \end{columns}
+  \begin{itemize}
+    \item Um pai da elite e outro da não-elite
+    \item Cada chave vem do pai elite com probabilidade $b$ (o \textbf{viés}) e do outro com $1-b$
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 20
+
+\begin{frame}{Algoritmo e parâmetros}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \begin{enumerate}
+        \setlength{\itemsep}{5pt}
+        \item 1ª geração: 4 indivíduos com as melhores ordenações da BL ($BL_{31}$, $BL_{21}$, $BL_{52}$, $BL_{11}$) e $I-4$ aleatórios
+        \item A cada geração: mantém a elite, gera $C$ filhos por cruzamento e $M$ mutantes (chaves aleatórias)
+        \item Parada: $G$ gerações; devolve o melhor indivíduo
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{block}{Parâmetros}
+        $I=100$, $E=20$, $C=70$, $M=10$, $G=10$
+      \end{block}
+      \begin{block}{Por instância}
+        duas execuções: viés $b=0{,}5$ e $b=0{,}7$
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 21
+
+\begin{frame}{Resultados da BRKGA}
+  \begin{itemize}
+    \setlength{\itemsep}{8pt}
+    \item Mesmas 29 instâncias e mesmo computador
+    \item Viés $0{,}7$: menor comprimento em \textbf{16} instâncias; viés $0{,}5$: em \textbf{8}; empate em \textbf{5}
+    \item Maior probabilidade de herdar a chave do pai elite favoreceu resultados melhores
+    \item Tempo: de frações de segundo a cerca de \textbf{4 horas} (\emph{shirts})
+  \end{itemize}
+\end{frame}
+
+
+% ---------------------------------------------------------------- 22
+
+\begin{frame}{BL $\times$ BRKGA}
+  \begin{center}\footnotesize
+  \begin{tabular}{lrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Melhor das 12 BL} & \multicolumn{2}{c}{Melhor BRKGA} & \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Instância & Comp. & T (s) & Comp. & T (s) & Ganho\\
+    \midrule
+    albano   & 11376,46 & 0,42 & 10768,74 & 674 & 5,3\%\\
+    blaze1   & 28,67    & 0,22 & 27,87    & 402 & 2,8\%\\
+    dighe1   & 146,96   & 0,00 & 133,02   & 7 & 9,5\%\\
+    fu       & 36,46    & 0,00 & 35,14    & 2 & 3,6\%\\
+    threep3  & 15,73    & 0,00 & 13,53    & 1 & 14,0\%\\
+    poly5A   & 80,06    & 1,74 & 77,10    & 2\,624 & 3,7\%\\
+    shirts   & 67,05    & 7,96 & 64,77    & 14\,868 & 3,4\%\\
+    trousers & 281,21   & 1,63 & 269,33   & 3\,790 & 4,2\%\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item BRKGA menor que todas as 12 variantes da BL em \textbf{28 de 29} instâncias (empata em \emph{three})
+    \item Ganho médio de \textbf{4,4\%} (mediana 3,7\%); tempo em média \textbf{mais de mil vezes} maior
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 23
+
+\begin{frame}{Leiautes: instância \emph{fu}}
+  \centering
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}\centering
+      \resizebox{\textwidth}{!}{\input{slides/layout_fu_bl_melhor}}\\
+      {\footnotesize BL, melhor: 36,46 ($BL_{21}$)}
+    \end{column}
+    \begin{column}{0.32\textwidth}\centering
+      \resizebox{\textwidth}{!}{\input{slides/layout_fu_bl_pior}}\\
+      {\footnotesize BL, pior: 46,25 ($BL_{12}$)}
+    \end{column}
+    \begin{column}{0.32\textwidth}\centering
+      \resizebox{\textwidth}{!}{\input{slides/layout_fu_brkga}}\\
+      {\footnotesize BRKGA: 35,14}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 24
+
+\begin{frame}{Leiautes: instância \emph{blaze1}}
+  \centering
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}\centering
+      \resizebox{\textwidth}{!}{\input{slides/layout_blaze_bl_melhor}}\\
+      {\footnotesize BL, melhor: 28,67 ($BL_{31}$)}
+    \end{column}
+    \begin{column}{0.48\textwidth}\centering
+      \resizebox{\textwidth}{!}{\input{slides/layout_blaze_brkga}}\\
+      {\footnotesize BRKGA: 27,87}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 25
+
+\begin{frame}{Conclusões e trabalhos futuros}
+  \begin{itemize}
+    \setlength{\itemsep}{6pt}
+    \item \textbf{1º projeto:} modelagem de corte 1D e 2D regular; estudo do NFP; BL para polígonos convexos
+    \item \textbf{2º projeto:} BL estendida (não convexos, 12 ordenações) e BRKGA, em 29 instâncias
+    \item BL: muito rápida, qualidade depende da ordenação; BRKGA: soluções melhores, com custo computacional muito maior
+    \item \textbf{Futuro:} melhorar a implementação, incluir rotação dos itens e testar mais instâncias
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 26
+
+\begin{frame}{A formação em Matemática Aplicada}
+  \begin{itemize}
+    \setlength{\itemsep}{6pt}
+    \item \textbf{Modelagem:} Otimização Linear e Otimização Inteira
+    \item \textbf{Heurísticas e meta-heurísticas:} Tópicos de Otimização Combinatória
+    \item \textbf{Implementação:} Introdução à Programação de Computadores
+    \item \textbf{Base matemática:} Álgebra Linear e Otimização Não Linear
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 27
+
+\begin{frame}{Referências}
+  \footnotesize
+  \setbeamertemplate{bibliography item}[text]
+  \begin{thebibliography}{9}
+    \setlength{\itemsep}{4pt}
+    \bibitem{r1} J. Bennell e J. Oliveira. The geometry of nesting problems: A tutorial. \emph{European Journal of Operational Research}, 184(2):397--415, 2008.
+    \bibitem{r2} J. Bennell e J. Oliveira. A tutorial in irregular shape packing problems. \emph{Journal of the Operational Research Society}, 60(sup1):S93--S105, 2009.
+    \bibitem{r3} M. Arenales, V. Armentano, R. Morabito e H. Yanasse. \emph{Pesquisa Operacional}. Elsevier, 2015.
+    \bibitem{r4} L. Mundim, M. Andretta e T. A. de Queiroz. A biased random key genetic algorithm for open dimension nesting problems using no-fit raster. \emph{Expert Systems with Applications}, 81:358--371, 2017.
+    \bibitem{r5} L. Mundim, M. Andretta, M. Carravilla e J. Oliveira. A general heuristic for two-dimensional nesting problems with limited-size containers. \emph{International Journal of Production Research}, 56(1-2):709--732, 2018.
+    \bibitem{r6} ESICUP. Instâncias de problemas de nesting. \texttt{https://github.com/ESICUP/datasets}. Acesso em 08/11/2026.
+  \end{thebibliography}
+\end{frame}
+
+% ---------------------------------------------------------------- 28
+\begin{frame}[plain]
+  \centering\vfill
+  {\Huge Obrigada!}\\[6mm]
+  {\Large Perguntas?}
+  \vfill
+\end{frame}
+
+% ============================ BACKUP ============================
+\appendix
+\begin{frame}{Backup: exemplo do segundo indivíduo}
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}\centering\includegraphics[width=\textwidth]{imagens_brkga/ind2.png}\end{column}
+    \begin{column}{0.4\textwidth}\centering\includegraphics[width=\textwidth]{imagens_brkga/ind2_aloc.png}\end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
