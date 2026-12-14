@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.46]
+  \useasboundingbox (-0.5,-0.8) rectangle (27,10.6);
+
+  % ---- O (triângulo): passo 1 ----
+  \begin{scope}
+    \filldraw[itemO] (0,0) -- (6,4) -- (0,8) -- cycle;
+    \node[rotulo] at (1.7,4) {$O$};
+    \foreach \p in {(0,0),(0,8)} \node[vert] at \p {};
+    \node[ref] at (6,4) {};
+    \node[dica, anchor=west] at (6.4,6.9) {ponto de};
+    \node[dica, anchor=west] at (6.4,5.8) {referência};
+    \draw[-{Stealth[length=2mm]}, thin] (7.2,5.25) -- (6.2,4.25);
+  \end{scope}
+
+  % ---- M (não convexo): passo 2 ----
+  \only<2->{
+  \begin{scope}[shift={(10.5,0)}]
+    \filldraw[itemM] (0,0) -- (6,0) -- (6,10) -- (0,10) -- (2,6) -- cycle;
+    \node[rotulo] at (3.6,3) {$M$};
+    \foreach \p in {(6,0),(6,10),(0,10),(2,6)} \node[vert] at \p {};
+    \node[ref] at (0,0) {};
+  \end{scope}
+  }
+
+  % ---- M dividido em duas partes convexas: passo 3 ----
+  \only<3->{
+  \begin{scope}[shift={(20.5,0)}]
+    \filldraw[itemMa] (0,0) -- (6,0) -- (6,6) -- (2,6) -- cycle;
+    \filldraw[itemMb] (2,6) -- (6,6) -- (6,10) -- (0,10) -- cycle;
+    \node[rotulo] at (3.7,2.7) {$M$ parte 1};
+    \node[rotulo] at (3.7,8) {$M$ parte 2};
+    \foreach \p in {(6,0),(6,10),(0,10),(2,6),(6,6)} \node[vert] at \p {};
+    \node[ref] at (0,0) {};
+  \end{scope}
+  }
+\end{tikzpicture}

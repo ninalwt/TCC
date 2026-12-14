@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.08]
+  \useasboundingbox (-1,-1) rectangle (67,56);
+
+  % os 5 primeiros itens (ordem de alocação da BL21), com as posições finais do leiaute
+  \def\pF{(0,0) -- (20.263,0) -- (20.263,20.263) -- (0,20.263) -- cycle}
+  \def\pI{(0,20.263) -- (20.263,20.263) -- (20.263,40.526) -- cycle}
+  \def\pL{(20.263,0) -- (40.526,0) -- (30.395,17.368) -- cycle}
+  \def\pJ{(0,34.737) -- (14.474,34.737) -- (14.474,49.211) -- (0,55) -- cycle}
+  \def\pC{(14.474,40.526) -- (34.737,40.526) -- (34.737,53.553) -- (14.474,53.553) -- cycle}
+
+  % faixa (altura 55); continua para a direita
+  \draw[faixa] (46.5,55) -- (0,55) -- (0,0) -- (46.5,0);
+  \draw[faixa, dashed] (46.5,55) -- (51,55);
+  \draw[faixa, dashed] (46.5,0) -- (51,0);
+
+  % #1: a partir de qual passo o item aparece; #2: textura; #3: polígono;
+  % #4,#5: centro do retângulo envolvente do item; #6: altura (y) da linha na lista
+  \def\alocar#1#2#3#4#5#6{%
+    \only<#1->{\filldraw[#2] #3;}
+    \begin{scope}[shift={(60,#6)}, scale=0.5, shift={(-#4,-#5)}]
+      \filldraw[#2] #3;
+    \end{scope}
+    \only<#1>{\draw[destaque] (54,{#6-5.5}) rectangle (66,{#6+5.5});}
+  }
+
+  %        passo  textura  forma  cx      cy      linha
+  \alocar{2}{itemO} {\pF}{10.13} {10.13} {49.5}
+  \alocar{3}{itemM} {\pI}{10.13} {30.39} {38.5}
+  \alocar{4}{itemMb}{\pL}{30.395}{8.684} {27.5}
+  \alocar{5}{itemMa}{\pJ}{7.237} {44.87} {16.5}
+  \alocar{6}{itemG} {\pC}{24.605}{47.04} {5.5}
+\end{tikzpicture}

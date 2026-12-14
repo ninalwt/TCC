@@ -1,0 +1,62 @@
+\typeout{>>> estilos.tex carregado}
+\usetikzlibrary{patterns,arrows.meta,calc,positioning,fit}
+
+\definecolor{corref}{RGB}{230,159,0}   % laranja, visível também para daltônicos
+
+\tikzset{
+  % vértice comum (bolinha preta pequena)
+  vert/.style={circle, fill=black, inner sep=0pt, minimum size=3.5pt},
+  % ponto de referência (maior, laranja, com contorno preto)
+  ref/.style={circle, fill=corref, draw=black, line width=0.7pt, inner sep=0pt, minimum size=8pt},
+  % itens: diferenciados por textura, não por cor
+  itemO/.style={fill=gray!25, draw=black, line width=1pt},                                       % liso
+  itemM/.style={pattern=north east lines, pattern color=black!60, draw=black, line width=1pt},   % hachura /
+  itemMa/.style={pattern=dots, pattern color=black!65, draw=black, line width=1pt},              % pontilhado
+  itemMb/.style={pattern=north west lines, pattern color=black!60, draw=black, line width=1pt},  % hachura \
+  % textos
+  rotulo/.style={fill=white, inner sep=1.5pt, font=\normalsize},   % rótulo dentro de item
+  dica/.style={font=\small, align=left}                            % legenda pequena
+}
+
+% ---- IFP ----
+\definecolor{corifp}{RGB}{0,158,115}   % verde (Okabe-Ito), distinguível para daltônicos
+\tikzset{
+  faixa/.style={draw=black, line width=1.2pt},          % bordas da faixa
+  trilha/.style={draw=corifp, line width=2.2pt},         % caminho traçado pelo ponto de referência
+  ifpfill/.style={fill=corifp, fill opacity=0.3}         % região do IFP
+}
+
+
+% ---- retângulo envolvente ----
+\tikzset{
+  retenv/.style={pattern=north west lines, pattern color=black!45, draw=black, dashed, line width=1pt}, % retângulo envolvente
+  cota/.style={{Stealth[length=2.5mm]}-{Stealth[length=2.5mm]}, line width=1pt}                        % seta dupla de medida
+}
+
+% ---- instância fu ----
+\tikzset{
+  itemG/.style={pattern=crosshatch, pattern color=black!60, draw=black, line width=1pt},   % grade
+  destaque/.style={draw=corref, line width=2.4pt, rounded corners=2pt}                       % moldura de destaque
+}
+
+
+% ---- populações do BRKGA ----
+\usetikzlibrary{decorations.pathreplacing}
+\tikzset{
+  % bolinhas (indivíduos), diferenciadas por textura
+  popo/.style={draw=black, fill=white, line width=0.6pt},                                       % oca (indivíduo comum)
+  pope/.style={draw=black, fill=black, line width=0.6pt},                                       % cheia (elite)
+  popc/.style={draw=black, pattern=north east lines, pattern color=black, line width=0.6pt},    % hachurada (cruzamento)
+  popm/.style={draw=black, fill=black!40, line width=0.6pt},                                    % cinza (mutação)
+  % molduras e chave
+  eliteb/.style={draw=black, line width=2.2pt, rounded corners=3pt},
+  mutb/.style={draw=black, line width=1.8pt, dotted, rounded corners=3pt},
+  chave/.style={decorate, decoration={brace, amplitude=7pt, mirror}, line width=1.4pt}
+}
+
+
+% ---- NFP ----
+\tikzset{
+  fantasma/.style={draw=black!50, dashed, line width=0.9pt}   % posições anteriores de O
+}
+

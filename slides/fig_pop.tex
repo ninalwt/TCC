@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=0.3]
+  \useasboundingbox (-6,-2) rectangle (39,14);
+
+  % troque por \def\anim#1{} para tirar todas as pausas
+  \def\anim#1{\only<#1->}
+
+  % ---------------- 1ª geração (100 bolinhas: 10 colunas x 10 linhas) ----------------
+  \node[font=\Large\bfseries] at (4.5,12.3) {1\textordfeminine{} Geração};
+  \foreach \i in {0,...,9} \foreach \j in {0,...,9} \filldraw[popo] (\i,\j) circle (0.33);
+  \anim{2}{   % elite = 20% (2 linhas de cima)
+    \foreach \i in {0,...,9} \foreach \j in {8,9} \filldraw[pope] (\i,\j) circle (0.33);
+    \draw[eliteb] (-0.8,7.6) rectangle (9.8,9.8);
+    \node[anchor=east, font=\large] at (-1.4,8.7) {elite};
+  }
+
+  % ---------------- 2ª geração ----------------
+  \anim{3}{
+    \node[font=\Large\bfseries] at (20.5,12.3) {2\textordfeminine{} Geração};
+    \foreach \i in {16,...,25} \foreach \j in {0,...,7} \filldraw[popo] (\i,\j) circle (0.33);
+    \foreach \i in {16,...,25} \foreach \j in {8,9} \filldraw[pope] (\i,\j) circle (0.33);
+    \draw[eliteb] (15.2,7.6) rectangle (25.8,9.8);
+    \draw[-{Stealth[length=3.2mm]}, line width=1.6pt] (10.5,8.7) -- (14.6,8.7);
+  }
+  \anim{4}{   % cruzamento = 70% (7 linhas do meio)
+    \foreach \i in {16,...,25} \foreach \j in {1,...,7} \filldraw[popc] (\i,\j) circle (0.33);
+    \draw[chave] (27.0,0.8) -- (27.0,7.2);
+    \node[anchor=west, font=\large] at (28.6,4) {cruzamento};
+  }
+  \anim{5}{   % mutação = 10% (1 linha de baixo)
+    \foreach \i in {16,...,25} \foreach \j in {0} \filldraw[popm] (\i,\j) circle (0.33);
+    \draw[mutb] (15.2,-0.8) rectangle (25.8,0.8);
+    \node[anchor=west, font=\large] at (27.0,-0.2) {mutação};
+  }
+\end{tikzpicture}

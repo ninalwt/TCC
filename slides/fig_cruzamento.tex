@@ -1,0 +1,195 @@
+
+\begin{tikzpicture}
+  \useasboundingbox (-0.5,-1.25) rectangle (14.3,6.15);
+
+  \tikzset{
+    padraoA/.style={
+      preaction={fill=corRoxo!16},
+      pattern=north east lines,
+      pattern color=corRoxo!65,
+      draw=corRoxo!85!black,
+      line width=1.1pt
+    },
+    padraoB/.style={
+      fill=corRosa!22,
+      draw=corRosa!85!black,
+      line width=1.1pt
+    },
+    padraoC/.style={
+      preaction={fill=corLaranja!18},
+      pattern=dots,
+      pattern color=corLaranja!75,
+      draw=corLaranja!85!black,
+      line width=1.1pt
+    },
+    valorGen/.style={
+      font=\large,
+      fill=corref!22,
+      draw=corref!70!black,
+      inner sep=3pt,
+      rounded corners=2pt
+    },
+    selecionado/.style={
+      draw=corref,
+      dashed,
+      line width=2.2pt
+    },
+    rotuloGen/.style={font=\small}
+  }
+
+  % ---------------- desenhos dos itens ----------------
+
+  \def\desenhaA#1#2{
+    \filldraw[padraoA]
+      ({#1-0.8},{#2+0.65}) --
+      ({#1-0.8},{#2-0.65}) --
+      ({#1+0.8},{#2-0.65}) -- cycle;
+    \node[font=\Large] at ({#1-0.27},{#2-0.20}) {A};
+  }
+
+  \def\desenhaB#1#2{
+    \filldraw[padraoB]
+      ({#1-0.8},{#2-0.65}) rectangle
+      ({#1+0.8},{#2+0.65});
+    \node[font=\Large] at (#1,#2) {B};
+  }
+
+  \def\desenhaC#1#2{
+    \filldraw[padraoC]
+      ({#1-0.8},{#2-0.65}) --
+      ({#1+0.8},{#2-0.65}) --
+      (#1,{#2+0.65}) -- cycle;
+    \node[font=\Large] at (#1,{#2-0.20}) {C};
+  }
+
+  % ==================================================
+  % PASSOS 1 A 5: PAIS E DESCENDENTE
+  % ==================================================
+
+  \only<1-5>{
+
+    % Pai 1
+    \node[rotuloGen, anchor=east] at (2.3,5.1)  {elite:};
+
+    \node[rotuloGen] at (1.2,5.1) {1:};
+
+    \desenhaA{12.0}{5.1}
+    \desenhaB{7.8}{5.1}
+    \desenhaC{3.6}{5.1}
+
+    \node[valorGen] at (3.6,4.1) {$0{,}16$};
+    \node[valorGen] at (7.8,4.1) {$0{,}27$};
+    \node[valorGen] at (12.0,4.1) {$0{,}83$};
+
+    % Pai 2
+    \node[rotuloGen, anchor=east] at (2.3,2.55) {não elite:};
+    \node[rotuloGen] at (1.2,2.55) {2:};
+
+    \desenhaA{7.8}{2.55}
+    \desenhaB{3.6}{2.55}
+    \desenhaC{12.0}{2.55}
+
+    \node[valorGen] at (3.6,1.55) {$0{,}36$};
+    \node[valorGen] at (7.8,1.55) {$0{,}53$};
+    \node[valorGen] at (12.0,1.55) {$0{,}89$};
+
+    % Descendente: posições originais A, B, C
+    \node[rotuloGen, anchor=east] at (2.0,0) {Descendente:};
+
+    \desenhaA{3.6}{0}
+    \desenhaB{7.8}{0}
+    \desenhaC{12.0}{0}
+  }
+
+  % ==================================================
+  % PASSO 2: SELEÇÃO DE A NOS DOIS PAIS
+  % ==================================================
+
+  \only<2>{
+    \draw[selecionado]
+      (12.0,5.1) ellipse [x radius=1.2, y radius=1.2];
+    \draw[selecionado]
+      (7.8,2.55) ellipse [x radius=1.2, y radius=1.2];
+  }
+
+  % ==================================================
+  % PASSO 3: A HERDADO; SELEÇÃO DE B
+  % ==================================================
+
+  \only<3>{
+    \node[valorGen] at (3.6,-1.0) {$0{,}83$};
+
+    \draw[selecionado]
+      (7.8,5.1) ellipse [x radius=1.2, y radius=1.2];
+    \draw[selecionado]
+      (3.6,2.55) ellipse [x radius=1.2, y radius=1.2];
+  }
+
+  % ==================================================
+  % PASSO 4: A E B HERDADOS; SELEÇÃO DE C
+  % ==================================================
+
+  \only<4>{
+    \node[valorGen] at (3.6,-1.0) {$0{,}83$};
+    \node[valorGen] at (7.8,-1.0) {$0{,}27$};
+
+    \draw[selecionado]
+      (3.6,5.1) ellipse [x radius=1.2, y radius=1.2];
+    \draw[selecionado]
+      (12.0,2.55) ellipse [x radius=1.2, y radius=1.2];
+  }
+
+  % ==================================================
+  % PASSO 5: DESCENDENTE COMPLETO
+  % ==================================================
+
+  \only<5>{
+    \node[valorGen] at (3.6,-1.0) {$0{,}83$};
+    \node[valorGen] at (7.8,-1.0) {$0{,}27$};
+    \node[valorGen] at (12.0,-1.0) {$0{,}89$};
+  }
+
+
+
+  % ==================================================
+  % PASSO 6: DESCENDENTE ORDENADO E ALOCAÇÃO BL
+  % ==================================================
+
+  \only<6>{
+    \begin{scope}[yshift=-0.3cm]
+
+      % Cromossomo ordenado pelas chaves
+      \node[font=\Large\bfseries] at (3.4,5.45) {Descendente};
+
+      \desenhaB{1}{3.8}
+      \desenhaA{3.4}{3.8}
+      \desenhaC{5.6}{3.8}
+
+      \node[valorGen] at (1,2.85) {$0{,}27$};
+      \node[valorGen] at (3.4,2.85) {$0{,}83$};
+      \node[valorGen] at (5.6,2.85) {$0{,}89$};
+
+      % Passagem para a alocação
+      \draw[-{Stealth[length=3mm]}, line width=1.2pt]
+        (6.75,3.8) -- (7.3,3.8);
+
+      % Limites da faixa
+      \draw[black, line width=1.2pt]
+        (8,2) -- (8,4.6)
+        (8,4.6) -- (12,4.6)
+        (11.2,2) -- (12,2);
+
+      % B embaixo, encostado à esquerda
+      \desenhaB{8.8}{2.65}
+
+      % A acima de B, compartilhando a aresta
+      \desenhaA{8.8}{3.95}
+
+      % C à direita de B, apoiado na base
+      \desenhaC{10.4}{2.65}
+
+    \end{scope}
+  }
+
+
+\end{tikzpicture}

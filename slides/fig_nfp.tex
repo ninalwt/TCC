@@ -1,0 +1,75 @@
+\begin{tikzpicture}[scale=0.45]
+  \useasboundingbox (-8,-5) rectangle (14,19);
+
+  % contorno do NFP_MO (soma de Minkowski de M com O espelhado), sentido anti-horário
+  \def\nfpMO{(12,14) -- (6,14) -- (0,10) -- (2,6) -- (0,0) -- (6,-4) -- (12,-4) -- cycle}
+
+  % ---- M inteiro (passos 1 a 4) ----
+  \only<1-4>{
+    \filldraw[itemM] (0,0) -- (6,0) -- (6,10) -- (0,10) -- (2,6) -- cycle;
+    \node[rotulo] at (3.6,3) {$M$};
+    \foreach \p in {(6,0),(6,10),(0,10),(2,6),(0,0)} \node[vert] at \p {};
+  }
+
+  % ---- O com o ponto de referência em (#1,#2) ----
+  \def\triOfull#1#2{%
+    \filldraw[itemO] ({#1-6},{#2-4}) -- (#1,#2) -- ({#1-6},{#2+4}) -- cycle;
+    \node[rotulo] at ({#1-4.3},#2) {$O$};
+    \node[vert] at ({#1-6},{#2-4}) {};
+    \node[vert] at ({#1-6},{#2+4}) {};
+    \node[ref] at (#1,#2) {};
+  }
+  \def\triOghost#1#2{%
+    \draw[fantasma] ({#1-6},{#2-4}) -- (#1,#2) -- ({#1-6},{#2+4}) -- cycle;
+  }
+
+  % passo 1: O em cima de M, com o canto inferior esquerdo no canto superior direito de M
+  \only<1>{
+    \triOfull{12}{14}
+  }
+
+  % passo 2: O desliza para o canto superior esquerdo; o caminho do ponto de referência é traçado
+  \only<2>{
+    \draw[trilha, -{Stealth[length=3mm]}] (12,14) -- (6,14);
+    \triOghost{12}{14}
+    \triOfull{6}{14}
+  }
+
+  % passo 3: próxima posição da translação (sentido anti-horário)
+  \only<3>{
+    \draw[trilha, -{Stealth[length=3mm]}] (12,14) -- (6,14) -- (0,10);
+    \triOghost{12}{14}
+    \triOghost{6}{14}
+    \triOfull{0}{10}
+  }
+
+  % passo 4: NFP_MO completo sobre M, e O ao lado (ponto de referência na fronteira do NFP)
+  \only<4>{
+    \fill[ifpfill] \nfpMO;
+    \draw[trilha] \nfpMO;
+    \node[rotulo] at (9,9) {NFP$_{MO}$};
+    \triOfull{12}{0}
+  }
+
+  % passo 5: M dividido em duas partes convexas e o NFP de cada parte
+  \only<5->{
+    \filldraw[itemMa] (0,0) -- (6,0) -- (6,6) -- (2,6) -- cycle;
+    \filldraw[itemMb] (2,6) -- (6,6) -- (6,10) -- (0,10) -- cycle;
+    \node[rotulo] at (3.7,2.6) {$M_1$};
+    \node[rotulo] at (3.7,8) {$M_2$};
+    \foreach \p in {(6,0),(6,10),(0,10),(2,6),(6,6),(0,0)} \node[vert] at \p {};
+    % NFP da parte 1 (pontilhado) e da parte 2 (tracejado): ambos convexos
+    \draw[dotted, line width=1.8pt] (0,0) -- (6,-4) -- (12,-4) -- (12,10) -- (8,10) -- (2,6) -- cycle;
+    \draw[dashed, line width=1.5pt] (2,6) -- (8,2) -- (12,2) -- (12,14) -- (6,14) -- (0,10) -- cycle;
+    \node[rotulo] at (9,-5.4) {NFP$_{M_1O}$};
+    \node[rotulo] at (9,15.6) {NFP$_{M_2O}$};
+  }
+
+  % passo 6: a união dos dois NFP é o NFP_MO, que não é convexo
+  \only<6->{
+    \fill[ifpfill] \nfpMO;
+    \draw[trilha] \nfpMO;
+    \node[dica, anchor=east] at (-0.7,6.9) {NFP não convexo};
+    \draw[-{Stealth[length=2.5mm]}, thin] (-0.6,6.4) -- (1.7,6.05);
+  }
+\end{tikzpicture}

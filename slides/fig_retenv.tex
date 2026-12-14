@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.6]
+  \useasboundingbox (-4.6,-3.2) rectangle (7,8.9);
+
+  \filldraw[retenv] (0,0) rectangle (6,8);
+
+  \filldraw[itemO] (0,0) -- (6,4) -- (0,8) -- cycle;
+  \node[rotulo] at (1.7,4) {$O$};
+  \foreach \p in {(0,0),(6,4),(0,8)} \node[vert] at \p {};
+
+  \draw[cota] (0,-1.2) -- (6,-1.2);
+  \node[dica] at (3,-2.1) {comprimento};
+  \draw[cota] (-1.2,0) -- (-1.2,8);
+  \node[dica, rotate=90] at (-2.1,4) {altura};
+
+\end{tikzpicture}

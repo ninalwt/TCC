@@ -1,0 +1,60 @@
+\typeout{>>> estilos.tex carregado}
+\usetikzlibrary{patterns,arrows.meta,calc,positioning,fit,decorations.pathreplacing}
+
+% ---- Paleta unificada (tons quentes visíveis no telão + contraste IFP) ----
+\colorlet{corRoxo}{RoyalPurple}
+\colorlet{corRosa}{WildStrawberry}
+\colorlet{corVinho}{RedViolet}
+\colorlet{corLaranja}{BurntOrange}
+\colorlet{corVermelho}{BrickRed}
+\definecolor{corref}{RGB}{225,150,0}   % amarelo-ocre / dourado escuro (visível no telão e p/ daltônicos)
+\definecolor{corifp}{RGB}{0,158,115}   % verde-petróleo (Okabe-Ito)
+
+\tikzset{
+  % vértice comum e ponto de referência
+  vert/.style={circle, fill=black, inner sep=0pt, minimum size=3.5pt},
+  ref/.style={circle, fill=corref, draw=black, line width=0.8pt, inner sep=0pt, minimum size=8pt},
+  % itens: cor + textura (acessível para daltônicos e vibrante no telão)
+  itemO/.style={fill=corRosa!22, draw=corRosa!85!black, line width=1.1pt},
+  itemM/.style={preaction={fill=corRoxo!16}, pattern=north east lines, pattern color=corRoxo!65, draw=corRoxo!85!black, line width=1.1pt},
+  itemMa/.style={preaction={fill=corVinho!16}, pattern=dots, pattern color=corVinho!70, draw=corVinho!85!black, line width=1.1pt},
+  itemMb/.style={preaction={fill=corLaranja!18}, pattern=north west lines, pattern color=corLaranja!70, draw=corLaranja!85!black, line width=1.1pt},
+  % textos
+  rotulo/.style={fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt, rounded corners=1pt, font=\normalsize},
+  dica/.style={font=\small, align=left}
+}
+
+% ---- IFP ----
+\tikzset{
+  faixa/.style={draw=azulusp, line width=1.3pt},
+  trilha/.style={draw=corifp, line width=2.2pt},
+  ifpfill/.style={fill=corifp, fill opacity=0.25}
+}
+
+% ---- retângulo envolvente ----
+\tikzset{
+  retenv/.style={preaction={fill=corLaranja!10}, pattern=north west lines, pattern color=corLaranja!45, draw=corLaranja!80!black, dashed, line width=1pt},
+  cota/.style={{Stealth[length=2.5mm]}-{Stealth[length=2.5mm]}, draw=azulusp, line width=1pt}
+}
+
+% ---- instância fu ----
+\tikzset{
+  itemG/.style={preaction={fill=corVermelho!16}, pattern=crosshatch, pattern color=corVermelho!55, draw=corVermelho!80!black, line width=1.1pt},
+  destaque/.style={draw=corref, line width=2.4pt, rounded corners=2pt}
+}
+
+% ---- populações do BRKGA ----
+\tikzset{
+  popo/.style={draw=azulusp!70, fill=white, line width=0.7pt},                                               % comum (oca)
+  pope/.style={draw=corRoxo!90!black, fill=corRoxo, line width=0.7pt},                                       % elite (roxa cheia)
+  popc/.style={preaction={fill=corRosa!20}, pattern=north east lines, pattern color=corRosa!85!black, draw=corRosa!85!black, line width=0.7pt}, % cruzamento (rosa hachurada)
+  popm/.style={draw=corref!80!black, fill=corref!85, line width=0.7pt},                                      % mutação (amarelo-ocre cheia)
+  eliteb/.style={draw=corRoxo, line width=2.2pt, rounded corners=3pt},
+  mutb/.style={draw=corref!85!black, line width=1.8pt, dotted, rounded corners=3pt},
+  chave/.style={decorate, decoration={brace, amplitude=7pt, mirror}, draw=corRosa!85!black, line width=1.4pt}
+}
+
+% ---- NFP ----
+\tikzset{
+  fantasma/.style={draw=corRosa!55, dashed, line width=0.9pt}
+}

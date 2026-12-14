@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.5]
+  \useasboundingbox (-9,-3.5) rectangle (22,9.5);
+
+  % barra de probabilidade: #1 = altura (y), #2 = comprimento da parte "elite" (de 0 a 20)
+    \def\barra#1#2{%
+        \filldraw[fill=corRoxo!85, draw=corRoxo!90!black, line width=1.2pt] (0,#1) rectangle (#2,{#1+2});
+        \filldraw[fill=corRosa!12, draw=corRoxo!90!black, line width=1.2pt] (#2,#1) rectangle (20,{#1+2});
+    }
+
+  % passo 1: a ideia geral
+  \barra{6}{12}
+  \node[anchor=east, font=\Large] at (-0.8,7) {$b$};
+  \node[font=\large] at (6,9.0)  {chave do pai \textbf{elite}};
+  \node[font=\large] at (16,9.0) {pai \textbf{não elite}};
+  \node[text=white, font=\Large] at (6,7)  {$b$};
+  \node[font=\Large] at (16,7) {$1-b$};
+
+  % passo 2: b = 0,7
+  \only<2->{
+    \barra{2.5}{14}
+    \node[anchor=east, font=\Large] at (-0.8,3.5) {$b=0{,}7$};
+    \node[text=white, font=\Large] at (7,3.5)  {70\%};
+    \node[font=\Large] at (17,3.5) {30\%};
+  }
+
+  % passo 3: b = 0,5 (sem viés)
+  \only<3->{
+    \barra{-1}{10}
+    \node[anchor=east, font=\Large] at (-0.8,0) {$b=0{,}5$};
+    \node[text=white, font=\Large] at (5,0)  {50\%};
+    \node[font=\Large] at (15,0) {50\%};
+  }
+\end{tikzpicture}

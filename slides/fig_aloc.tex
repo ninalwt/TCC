@@ -1,0 +1,84 @@
+\begin{tikzpicture}[scale=0.4]
+  \useasboundingbox (-3,-5.5) rectangle (36.5,15.5);
+  \tikzset{
+    ifpdash/.style={draw=corifp, dashed, line width=1.8pt},   % contorno tracejado do IFP
+    ptok/.style={fill=corifp, draw=black, line width=0.8pt}   % ponto válido
+  }
+
+  % ---------------- definições ----------------
+  \def\nfpA{(0,0) -- (6,-4) -- (12,-4) -- (12,10) -- (8,10) -- (2,6) -- cycle}  % NFP da parte 1 de M
+  \def\nfpB{(2,6) -- (8,2) -- (12,2) -- (12,14) -- (6,14) -- (0,10) -- cycle}   % NFP da parte 2 de M
+
+  \def\faixa{%
+    \draw[faixa] (26,13) -- (0,13) -- (0,0) -- (26,0);
+    \draw[faixa, dashed] (26,13) -- (28.5,13);
+    \draw[faixa, dashed] (26,0) -- (28.5,0);
+  }
+  \def\triOfull#1#2{%
+    \filldraw[itemO] ({#1-6},{#2-4}) -- (#1,#2) -- ({#1-6},{#2+4}) -- cycle;
+    \node[rotulo] at ({#1-4.3},#2) {$O$};
+    \node[vert] at ({#1-6},{#2-4}) {};
+    \node[vert] at ({#1-6},{#2+4}) {};
+    \node[ref] at (#1,#2) {};
+  }
+  \def\triOghost#1#2{%
+    \draw[fantasma] ({#1-6},{#2-4}) -- (#1,#2) -- ({#1-6},{#2+4}) -- cycle;
+  }
+  \def\Minteiro{%
+    \filldraw[itemM] (0,0) -- (6,0) -- (6,10) -- (0,10) -- (2,6) -- cycle;
+    \node[rotulo] at (3.6,3) {$M$};
+    \foreach \p in {(6,0),(6,10),(0,10),(2,6),(0,0)} \node[vert] at \p {};
+  }
+  \def\Mpartes{%
+    \filldraw[itemMa] (0,0) -- (6,0) -- (6,6) -- (2,6) -- cycle;
+    \filldraw[itemMb] (2,6) -- (6,6) -- (6,10) -- (0,10) -- cycle;
+    \node[rotulo] at (3.7,2.6) {$M_1$};
+    \node[rotulo] at (3.7,8) {$M_2$};
+    \foreach \p in {(6,0),(6,10),(0,10),(2,6),(6,6),(0,0)} \node[vert] at \p {};
+  }
+  \def\ifpcheio{%
+    \fill[ifpfill] (6,4) rectangle (26,9);
+    \draw[trilha] (26,9) -- (6,9) -- (6,4) -- (26,4);
+  }
+  \def\ifptrac{\draw[ifpdash] (26,9) -- (6,9) -- (6,4) -- (26,4);}
+  \def\nfps{%
+    \draw[dotted, line width=1.8pt] \nfpA;
+    \draw[dashed, line width=1.5pt] \nfpB;
+  }
+\def\ptN#1#2{\fill (#1,#2) circle (0.25);}
+\def\ptOK#1#2{\filldraw[ptok] (#1,#2) circle (0.32);}
+\def\ptX#1#2{%
+  \fill[white] (#1,#2) circle (0.32);
+  \draw[line width=1.4pt, red!70!black]
+    ({#1-0.23},{#2-0.23}) -- ({#1+0.23},{#2+0.23})
+    ({#1-0.23},{#2+0.23}) -- ({#1+0.23},{#2-0.23});
+}
+
+  % passo 1: itens já alocados (M) e O aguardando do lado de fora
+  \only<1>{ \faixa \Minteiro \triOfull{34}{6.5} }
+
+  % passo 2: só o IFP de O
+  \only<2>{ \faixa \ifpcheio \node[rotulo] at (16,6.5) {$IFP_O$}; \triOfull{34}{6.5} }
+
+  % passo 3: NFP de cada parte de M, com M por cima
+  \only<3>{ \faixa \ifpcheio \nfps \Mpartes \triOfull{34}{6.5} }
+
+  % passo 4: somem os polígonos; ficam os contornos e todos os pontos de interseção
+  \only<4>{
+    \faixa \ifptrac \nfps
+    \ptN{6}{4} \ptN{6}{8.667} \ptN{6.5}{9} \ptN{12}{9} \ptN{12}{4} \ptN{2}{6} \ptN{12}{2} \ptN{12}{10}
+    \triOfull{34}{6.5}
+  }
+
+  % passo 5: pontos dentro de algum NFP (inválidos) marcados com X
+  \only<5>{
+    \faixa \ifptrac \nfps
+    \ptX{6}{4} \ptX{6}{8.667} \ptX{6.5}{9} \ptOK{12}{9} \ptOK{12}{4} \ptX{2}{6} \ptX{12}{2} \ptX{12}{10}
+    \triOfull{34}{6.5}
+  }
+
+  % passo 6: O alocado no ponto válido mais à esquerda e mais abaixo
+  \only<6>{
+    \faixa \Minteiro \triOghost{34}{6.5} \triOfull{12}{4}
+  }
+\end{tikzpicture}
